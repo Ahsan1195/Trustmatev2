@@ -1,0 +1,31 @@
+# ==============================================================
+# COPY AND PASTE THESE COMMANDS INTO YOUR POWERSHELL TERMINAL
+# ==============================================================
+
+# Step 1: Configure Git
+git config --global user.name "Ahsan1195"
+git config --global user.email "ahsan@trustmate.com"
+
+# Step 2: Initialize repository
+git init
+
+# Step 3: Add all files
+git add .
+
+# Step 4: Create commit
+git commit -m "Initial commit - Trustmate SaaS Platform"
+
+# Step 5: Add remote with authentication
+git remote add origin https://Ahsan1195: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@github.com/Ahsan1195/Trustmate.git
+
+# Step 6: Set branch to main
+git branch -M main
+
+# Step 7: Push to GitHub
+git push -u origin main
+
+# ==============================================================
+# AFTER SUCCESS:
+# 1. Visit: https://github.com/Ahsan1195/Trustmate
+# 2. Deploy to Render: Click "Deploy to Render" button in README
+# ==============================================================
