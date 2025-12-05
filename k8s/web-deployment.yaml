@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trustmate-web
+  labels:
+    app: trustmate-web
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: trustmate-web
+  template:
+    metadata:
+      labels:
+        app: trustmate-web
+    spec:
+      containers:
+      - name: web
+        image: trustmate/web:latest
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NEXT_PUBLIC_API_URL
+          value: http://trustmate-api:3001
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: trustmate-web
+spec:
+  selector:
+    app: trustmate-web
+  ports:
+  - port: 80
+    targetPort: 3000
+  type: LoadBalancer

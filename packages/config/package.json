@@ -1,0 +1,11 @@
+{
+    "name": "@trustmate/config",
+    "version": "0.0.0",
+    "private": true,
+    "main": "index.js",
+    "devDependencies": {
+        "eslint": "latest",
+        "prettier": "latest",
+        "typescript": "latest"
+    }
+}

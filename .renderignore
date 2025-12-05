@@ -1,0 +1,15 @@
+# Render ignore file
+.git
+.github
+node_modules
+.next
+dist
+.turbo
+*.log
+.env.local
+.env.development
+.env.test
+coverage
+.DS_Store
+*.md
+!README.md

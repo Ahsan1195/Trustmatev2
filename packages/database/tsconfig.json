@@ -1,0 +1,18 @@
+{
+    "extends": "../config/tsconfig.base.json",
+    "compilerOptions": {
+        "lib": [
+            "esnext"
+        ],
+        "module": "commonjs",
+        "target": "es2019",
+        "moduleResolution": "node",
+        "outDir": "dist"
+    },
+    "include": [
+        "**/*.ts"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}

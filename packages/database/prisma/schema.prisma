@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  BUSINESS_ADMIN
+  BUSINESS_MANAGER
+  CUSTOMER
+  MODERATOR
+  READONLY_VIEWER
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELED
+  PAST_DUE
+  TRIALING
+}
+
+enum ReviewStatus {
+  PUBLISHED
+  PENDING
+  FLAGGED
+  REJECTED
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  passwordHash  String?
+  name          String?
+  avatarUrl     String?
+  role          Role      @default(CUSTOMER)
+  isVerified    Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  reviews       Review[]
+  comments      Comment[]
+  businesses    Business[] @relation("BusinessOwner")
+  moderationLogs ModerationLog[]
+
+  @@map("users")
+}
+
+model Business {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  name            String
+  description     String?
+  address         String?
+  phone           String?
+  website         String?
+  verifiedStatus  Boolean   @default(false)
+  ownerId         String?
+  owner           User?     @relation("BusinessOwner", fields: [ownerId], references: [id])
+  
+  categories      String[]
+  tags            String[]
+  
+  reviews         Review[]
+  subscription    Subscription?
+  
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("businesses")
+}
+
+model Review {
+  id            String       @id @default(cuid())
+  rating        Int
+  title         String?
+  body          String
+  photos        String[]
+  status        ReviewStatus @default(PUBLISHED)
+  helpfulCount  Int          @default(0)
+  isVerifiedPurchase Boolean @default(false)
+  
+  userId        String
+  user          User         @relation(fields: [userId], references: [id])
+  
+  businessId    String
+  business      Business     @relation(fields: [businessId], references: [id])
+  
+  comments      Comment[]
+  
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  editedAt      DateTime?
+
+  @@map("reviews")
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  body      String
+  
+  reviewId  String
+  review    Review   @relation(fields: [reviewId], references: [id])
+  
+  authorId  String
+  author    User     @relation(fields: [authorId], references: [id])
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("comments")
+}
+
+model Subscription {
+  id            String             @id @default(cuid())
+  stripeId      String?
+  status        SubscriptionStatus @default(TRIALING)
+  planId        String
+  seats         Int                @default(1)
+  
+  businessId    String             @unique
+  business      Business           @relation(fields: [businessId], references: [id])
+  
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  @@map("subscriptions")
+}
+
+model ModerationLog {
+  id            String   @id @default(cuid())
+  targetType    String   // Review, Business, User
+  targetId      String
+  action        String
+  notes         String?
+  
+  moderatorId   String
+  moderator     User     @relation(fields: [moderatorId], references: [id])
+  
+  createdAt     DateTime @default(now())
+
+  @@map("moderation_logs")
+}
