@@ -12,6 +12,7 @@ services:
     plan: starter
     region: oregon
     maxmemoryPolicy: allkeys-lru
+    ipAllowList: []  # Allow access from all Render services
 
   # API Backend
   - type: web
